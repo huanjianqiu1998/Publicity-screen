@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>行政许可</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 引入Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+    <!-- 配置Tailwind自定义主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C41E3A', // 烟草红
+                        secondary: '#1A56DB', // 辅助蓝
+                        tertiary: '#0EA5E9', // 数字化蓝
+                        neutral: '#F3F4F6', // 浅灰背景
+                        dark: '#1F2937', // 深色文本
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+                .content-auto {
+                    content-visibility: auto;
+                }
+                .text-shadow {
+                    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                }
+                .transition-custom {
+                    transition: all 0.3s ease;
+                }
+                .card-hover {
+                    transition: transform 0.3s ease, box-shadow 0.3s ease;
+                }
+                .card-hover:hover {
+                    transform: translateY(-5px);
+                    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+                }
+                .timeline-dot::before {
+                    content: '';
+                    position: absolute;
+                    width: 20px;
+                    height: 20px;
+                    border-radius: 50%;
+                    background-color: #C41E3A;
+                    left: -10px;
+                    top: 5px;
+                }
+                .timeline-line::before {
+                    content: '';
+                    position: absolute;
+                    width: 2px;
+                    height: 100%;
+                    background-color: #E5E7EB;
+                    left: 0;
+                    top: 25px;
+                }
+            }
+        </style>
+</head>
+
+<body class="font-sans text-dark bg-gray-50">
+    <!-- 顶部通知栏 -->
+    <div class="bg-primary text-white py-2 px-4 text-center text-sm">
+        <p>欢迎访问普定县烟草专卖局数字服务中心 | 政务服务热线：0851-38115110</p>
+    </div>
+    <!-- 头部区域 -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between">
+            <!-- 网站Logo和名称 -->
+            <div class="flex items-center mb-4 md:mb-0">
+                <div>
+                    <h1 class="text-2xl font-bold text-primary">普定县烟草专卖局数字服务中心</h1>
+                </div>
+            </div>
+            <div class="fl inLiyi" style="background:#fff;
+                font-family: Source Han Sans SC;
+                font-weight: bold;
+                color: #C41E3A;">
+                国家利益至上<br />  消费者利益至上
+            </div>
+
+            <!-- 外部链接 -->
+            <div class="flex flex-col md:flex-row gap-4 w-full md:w-auto">
+                <a href="http://gz.tobacco.gov.cn/xxgk/xzxklgk/ass/pdx/" target="_blank"
+                    class="flex items-center justify-center bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition-custom">
+                    <i class="fa fa-link mr-2"></i>贵州省烟草专卖局
+                </a>
+                <a href="https://www.aspd.gov.cn/ztzl/rdzt/ycxkzzl/index.html" target="_blank"
+                    class="flex items-center justify-center bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 transition-custom">
+                    <i class="fa fa-link mr-2"></i>普定县人民政府网
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- 导航栏 -->
+    <nav class="bg-primary text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto">
+            <div class="flex items-center justify-between px-4">
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden text-white focus:outline-none py-2">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+
+                <!-- 导航链接 -->
+                <ul id="nav-links" class="hidden md:flex w-full md:w-auto items-center justify-between py-4">
+                    <li><a href="./01.首页.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">首页</a>
+                    </li>
+                    <li><a href="#" class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">行政许可</a>
+                    </li>
+                    <li><a href="./03.法律法规.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">法律法规</a>
+                    </li>
+                    <li><a href="./04.公开公示.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">公开公示</a>
+                    </li>
+                    <li><a href="./05.投诉举报.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">投诉举报</a>
+                    </li>
+                    <li><a href="./06.答疑解惑.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">问题答疑</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- 主横幅 -->
+    <section class="relative h-[300px] overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-primary/90 to-tertiary/90"></div>
+        <div
+            class="absolute inset-0 bg-[url('https://picsum.photos/id/28/1920/1080')] bg-cover bg-center mix-blend-overlay">
+        </div>
+        <div class="absolute inset-0 flex items-center justify-center">
+            <div class="text-center text-white px-4 max-w-4xl">
+                <h2 class="text-4xl md:text-5xl font-bold mb-6 text-shadow">烟草专卖行政许可</h2>
+                <p class="text-xl md:text-2xl mb-8 text-shadow">规范、透明、高效的烟草专卖许可证办理服务</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 许可类型导航 -->
+    <section class="py-10 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-7 gap-4">
+                <!-- 新办许可证 -->
+                <a href="./02-1.新办.html"
+                    class="flex flex-col items-center justify-center p-5 bg-neutral rounded-xl card-hover group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-xl">
+                    </div>
+                    <div
+                        class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-full flex items-center justify-center mb-3 transition-all duration-300 relative z-10">
+                        <i
+                            class="fa fa-plus text-primary text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <span
+                        class="text-center text-sm font-medium group-hover:text-primary transition-colors duration-300 relative z-10">新办许可证</span>
+                </a>
+
+                <!-- 变更许可证 -->
+                <a href="https://zwfw.guizhou.gov.cn/eptemp.aspx?t=Znzw.APage.page.bmqjdpage&istest=1&ocode=78019030X&orgcode=41259&areacode=520422"
+                    class="flex flex-col items-center justify-center p-5 bg-neutral rounded-xl card-hover group relative overflow-hidden"
+                    target="_blank">
+                    <div
+                        class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-xl">
+                    </div>
+                    <div
+                        class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-full flex items-center justify-center mb-3 transition-all duration-300 relative z-10">
+                        <i
+                            class="fa fa-pencil text-primary text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <span
+                        class="text-center text-sm font-medium group-hover:text-primary transition-colors duration-300 relative z-10">变更许可证</span>
+                </a>
+
+                <!-- 延续许可证 -->
+                <a href="https://zwfw.guizhou.gov.cn/eptemp.aspx?t=Znzw.APage.page.bmqjdpage&istest=1&ocode=78019030X&orgcode=41259&areacode=520422"
+                    class="flex flex-col items-center justify-center p-5 bg-neutral rounded-xl card-hover group relative overflow-hidden"
+                    target="_blank>
+                    <
+                        class=" absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-all
+                    duration-300 rounded-xl">
+
+                    <div
+                        class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-full flex items-center justify-center mb-3 transition-all duration-300 relative z-10">
+                        <i
+                            class="fa fa-refresh text-primary text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <span
+                        class="text-center text-sm font-medium group-hover:text-primary transition-colors duration-300 relative z-10">延续许可证</span>
+                </a>
+
+                <!-- 补办许可证 -->
+                <a href="#reissue-license"
+                    class="flex flex-col items-center justify-center p-5 bg-neutral rounded-xl card-hover group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-xl">
+                    </div>
+                    <div
+                        class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-full flex items-center justify-center mb-3 transition-all duration-300 relative z-10">
+                        <i
+                            class="fa fa-clone text-primary text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <span
+                        class="text-center text-sm font-medium group-hover:text-primary transition-colors duration-300 relative z-10">补办许可证</span>
+                </a>
+
+                <!-- 恢复营业 -->
+                <a href="#reopen-business"
+                    class="flex flex-col items-center justify-center p-5 bg-neutral rounded-xl card-hover group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-xl">
+                    </div>
+                    <div
+                        class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-full flex items-center justify-center mb-3 transition-all duration-300 relative z-10">
+                        <i
+                            class="fa fa-play text-primary text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <span
+                        class="text-center text-sm font-medium group-hover:text-primary transition-colors duration-300 relative z-10">恢复营业</span>
+                </a>
+
+                <!-- 停业 -->
+                <a href="#suspend-license"
+                    class="flex flex-col items-center justify-center p-5 bg-neutral rounded-xl card-hover group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-xl">
+                    </div>
+                    <div
+                        class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-full flex items-center justify-center mb-3 transition-all duration-300 relative z-10">
+                        <i
+                            class="fa fa-pause text-primary text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <span
+                        class="text-center text-sm font-medium group-hover:text-primary transition-colors duration-300 relative z-10">停业</span>
+                </a>
+
+                <!-- 歇业 -->
+                <a href="#cancel-license"
+                    class="flex flex-col items-center justify-center p-5 bg-neutral rounded-xl card-hover group relative overflow-hidden">
+                    <div
+                        class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-all duration-300 rounded-xl">
+                    </div>
+                    <div
+                        class="w-14 h-14 bg-primary/10 group-hover:bg-primary/20 rounded-full flex items-center justify-center mb-3 transition-all duration-300 relative z-10">
+                        <i
+                            class="fa fa-times text-primary text-xl group-hover:scale-110 transition-transform duration-300"></i>
+                    </div>
+                    <span
+                        class="text-center text-sm font-medium group-hover:text-primary transition-colors duration-300 relative z-10">歇业</span>
+                </a>
+            </div>
+        </div>
+    </section>
+    <!-- 布局规定 -->
+    <section id="regulations" class="py-16 bg-neutral">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-dark mb-4">安顺市普定县烟草制品零售点合理布局规定</h2>
+                <div class="w-20 h-1 bg-primary mx-auto"></div>
+                <p class="mt-4 text-gray-600 max-w-2xl mx-auto">规范烟草制品零售市场秩序，保障消费者和经营者合法权益</p>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6 md:p-8 max-w-4xl mx-auto">
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-4 text-dark">适用范围</h3>
+                    <p class="text-gray-700 mb-4">本规定适用于普定县行政辖区内烟草制品零售点的合理布局的核发、管理。</p>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-4 text-dark">布局基本原则</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3 flex-shrink-0"></i>
+                            <span>符合国家烟草专卖法律法规和产业政策，与当地经济发展水平、人口数量、消费能力相适应</span>
+                        </li>
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3 flex-shrink-0"></i>
+                            <span>坚持公开、公平、公正原则，合理配置烟草市场资源，促进市场有序竞争</span>
+                        </li>
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3 flex-shrink-0"></i>
+                            <span>有利于烟草市场监管，维护市场秩序，保障消费者和经营者合法权益</span>
+                        </li>
+                        <li class="flex">
+                            <i class="fa fa-check-circle text-primary mt-1 mr-3 flex-shrink-0"></i>
+                            <span>严格执行烟草制品零售点禁售区域规定，保护未成年人身心健康</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="mb-8">
+                    <h3 class="text-xl font-bold mb-4 text-dark">距离限制标准</h3>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200">
+                            <thead>
+                                <tr>
+                                    <th
+                                        class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        区域类型</th>
+                                    <th
+                                        class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        最小间距要求</th>
+                                    <th
+                                        class="px-6 py-3 bg-gray-50 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                                        备注</th>
+                                </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y divide-gray-200">
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">县级人民政府所在地
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">50米</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        特殊群体享受60%的距离照顾政策，达到30米即可。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                                        乡（镇）人民政府所在地</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">40米</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        特殊群体享受60%的距离照顾政策，达到24米即可。</td>
+                                </tr>
+                                <tr>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">行政村（组）
+                                    </td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">30米</td>
+                                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                        特殊群体享受60%的距离照顾政策，达到18米即可。</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="mb-8 bg-neutral p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <div class="w-10 h-10 rounded-full  flex items-center justify-center mr-3">
+                            <i class="fa fa-ban text-red-600 text-xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold text-dark">绝对禁售区</h3>
+                    </div>
+                    <div class="grid grid-cols-1 gap-4">
+                        <div class="bg-white p-4 rounded-lg w-full">
+                            <ul class="space-y-2 text-sm text-gray-700 pl-6 list-disc">
+                                <li>中小学校、幼儿园内部及周边50米范围内</li>
+                                <li>党政机关内部、医疗卫生机构内部</li>
+                                <li>商用办公、民用住宅等楼宇的非公共楼层</li>
+                                <li>政府公告拆迁或征用的区域</li>
+                                <li>法律、法规、规章规定或政府、国家烟草专卖行政主管部门规定禁止经营烟草制品的其他区域。</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <a href="https://www.aspd.gov.cn/zwgk/zcwj/zfwj/202310/t20231026_82870514.html"
+                        class="inline-block bg-primary text-white px-6 py-3 rounded-lg font-medium hover:bg-red-700 transition-custom"
+                        target="_blank">
+                        查看完整《合理布局规定》 <i class="fa fa-file-text-o ml-1"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 交互脚本 -->
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function () {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+
+</html>

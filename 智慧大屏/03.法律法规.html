@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>普定县烟草专卖局</title>
+    <!-- 引入Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 引入Font Awesome -->
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <!-- 配置Tailwind自定义主题 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#C41E3A', // 烟草红
+                        secondary: '#1A56DB', // 辅助蓝
+                        neutral: '#F3F4F6', // 浅灰背景
+                        dark: '#1F2937', // 深色文本
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- 自定义工具类 -->
+    <style type="text/tailwindcss">
+        @layer utilities {
+                .content-auto {
+                    content-visibility: auto;
+                }
+                .text-shadow {
+                    text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+                }
+                .transition-custom {
+                    transition: all 0.3s ease;
+                }
+            }
+        </style>
+</head>
+
+<body class="font-sans text-dark bg-gray-50">
+    <!-- 顶部通知栏 -->
+    <div class="bg-primary text-white py-2 px-4 text-center text-sm">
+        <p>欢迎访问普定县烟草专卖局官方网站 | 政务服务热线：0851-38115110</p>
+    </div>
+
+    <!-- 头部区域 -->
+    <header class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between">
+            <!-- 网站Logo和名称 -->
+            <div class="flex items-center mb-4 md:mb-0">
+                <div>
+                    <h1 class="text-2xl font-bold text-primary">普定县烟草专卖局数字服务中心</h1>
+                </div>
+            </div>
+            <div class="fl inLiyi" style="background:#fff;
+            font-family: Source Han Sans SC;
+            font-weight: bold;
+            color: #C41E3A;">
+                国家利益至上<br />  消费者利益至上
+            </div>
+
+            <!-- 外部链接 -->
+            <div class="flex flex-col md:flex-row gap-4 w-full md:w-auto">
+                <a href="http://gz.tobacco.gov.cn/xxgk/xzxklgk/ass/pdx/" target="_blank"
+                    class="flex items-center justify-center bg-blue-600 text-white py-2 px-4 rounded hover:bg-blue-700 transition-custom">
+                    <i class="fa fa-link mr-2"></i>贵州省烟草专卖局
+                </a>
+                <a href="https://www.aspd.gov.cn/ztzl/rdzt/ycxkzzl/index.html" target="_blank"
+                    class="flex items-center justify-center bg-green-600 text-white py-2 px-4 rounded hover:bg-green-700 transition-custom">
+                    <i class="fa fa-link mr-2"></i>普定县人民政府网
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- 导航栏 -->
+    <nav class="bg-primary text-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto">
+            <div class="flex items-center justify-between px-4">
+                <!-- 移动端菜单按钮 -->
+                <button id="menu-toggle" class="md:hidden text-white focus:outline-none py-2">
+                    <i class="fa fa-bars text-xl"></i>
+                </button>
+
+                <!-- 导航链接 -->
+                <ul id="nav-links" class="hidden md:flex w-full md:w-auto items-center justify-between py-4">
+                    <li><a href="./01.首页.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">首页</a></li>
+                    <li><a href="./02.行政许可.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">行政许可</a>
+                    </li>
+                    <li><a href="./03.法律法规.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">法律法规</a>
+                    </li>
+                    <li><a href="./04.公开公示.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">公开公示</a></li>
+                    <li><a href="./05.投诉举报.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">投诉举报</a></li>
+                    <li><a href="./06.答疑解惑.html"
+                            class="px-4 py-2 hover:bg-red-800 rounded transition-custom font-medium">问题答疑</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要内容区 -->
+    <section class="py-12 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="max-w-6xl mx-auto">
+                <!-- 法律法规文本模块 -->
+                <div class="mb-16">
+                    <div class="flex items-center mb-8">
+                        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                            <i class="fa fa-file-text-o text-primary text-xl"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-dark">法律法规文本</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <!-- 法律类 -->
+                        <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden card-hover">
+                            <div class="bg-primary/5 px-6 py-4 border-b border-gray-200">
+                                <h4 class="text-lg font-semibold text-dark flex items-center">
+                                    <i class="fa fa-book text-primary mr-2"></i>法律
+                                </h4>
+                            </div>
+                            <div class="p-5">
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <a href="./03-1.行政许可法.html"
+                                            class="text-gray-700 hover:text-primary transition-colors">
+                                            中华人民共和国行政许可法
+                                        </a>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <a href="#" class="text-gray-700 hover:text-primary transition-colors">
+                                            中华人民共和国行政处罚法
+                                        </a>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <a href="#" class="text-gray-700 hover:text-primary transition-colors">
+                                            中华人民共和国烟草专卖法
+                                        </a>
+                                    </li>
+                                </ul>
+                                <div class="mt-4 pt-4 border-t border-gray-100">
+                                    <a href="#" class="text-tertiary hover:underline text-sm flex items-center">
+                                        查看全部 <i class="fa fa-angle-right ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 行政法规类 -->
+                        <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden card-hover">
+                            <div class="bg-primary/5 px-6 py-4 border-b border-gray-200">
+                                <h4 class="text-lg font-semibold text-dark flex items-center">
+                                    <i class="fa fa-file-text text-primary mr-2"></i>行政法规
+                                </h4>
+                            </div>
+                            <div class="p-5">
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <a href="#" class="text-gray-700 hover:text-primary transition-colors">
+                                            中华人民共和国烟草专卖法实施条例
+                                        </a>
+                                    </li>
+                                </ul>
+                                <div class="mt-4 pt-4 border-t border-gray-100">
+                                    <a href="#" class="text-tertiary hover:underline text-sm flex items-center">
+                                        查看全部 <i class="fa fa-angle-right ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 部门规章类 -->
+                        <div class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden card-hover">
+                            <div class="bg-primary/5 px-6 py-4 border-b border-gray-200">
+                                <h4 class="text-lg font-semibold text-dark flex items-center">
+                                    <i class="fa fa-list-alt text-primary mr-2"></i>部门规章
+                                </h4>
+                            </div>
+                            <div class="p-5">
+                                <ul class="space-y-3">
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <a href="#" class="text-gray-700 hover:text-primary transition-colors">
+                                            烟草专卖许可证管理办法
+                                        </a>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <a href="#" class="text-gray-700 hover:text-primary transition-colors">
+                                            烟草专卖品准运证管理办法
+                                        </a>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <a href="#" class="text-gray-700 hover:text-primary transition-colors">
+                                            烟草专卖行政处罚程序规定
+                                        </a>
+                                    </li>
+                                    <li class="flex items-start">
+                                        <i class="fa fa-angle-right text-primary mt-1 mr-2"></i>
+                                        <a href="#" class="text-gray-700 hover:text-primary transition-colors">
+                                            电子烟管理办法
+                                        </a>
+                                    </li>
+                                </ul>
+                                <div class="mt-4 pt-4 border-t border-gray-100">
+                                    <a href="#" class="text-tertiary hover:underline text-sm flex items-center">
+                                        查看全部 <i class="fa fa-angle-right ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <br>
+                    <!-- 普法课堂模块 -->
+                    <div>
+                        <div class="flex items-center mb-8">
+                            <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center mr-4">
+                                <i class="fa fa-graduation-cap text-primary text-xl"></i>
+                            </div>
+                            <h3 class="text-2xl font-bold text-dark">普法课堂</h3>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <!-- 普法视频 -->
+                            <div
+                                class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden card-hover">
+                                <div class="p-5">
+                                    <h4 class="text-lg font-semibold text-dark mb-4">普法视频教程</h4>
+                                    <div class="space-y-4">
+                                        <div class="flex">
+                                            <div
+                                                class="w-32 h-20 bg-gray-100 rounded overflow-hidden flex-shrink-0 relative">
+                                                <img src="https://picsum.photos/id/20/300/200" alt="烟草专卖法解读视频封面"
+                                                    class="w-full h-full object-cover">
+                                                <div
+                                                    class="absolute inset-0 flex items-center justify-center bg-black/30">
+                                                    <i class="fa fa-play text-white text-xl"></i>
+                                                </div>
+                                            </div>
+                                            <div class="ml-3">
+                                                <a href="#"
+                                                    class="text-gray-800 hover:text-primary font-medium text-sm">烟草专卖法解读与应用</a>
+                                                <p class="text-gray-500 text-xs mt-1">时长: 15:30</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex">
+                                            <div
+                                                class="w-32 h-20 bg-gray-100 rounded overflow-hidden flex-shrink-0 relative">
+                                                <img src="https://picsum.photos/id/26/300/200" alt="许可证办理流程视频封面"
+                                                    class="w-full h-full object-cover">
+                                                <div
+                                                    class="absolute inset-0 flex items-center justify-center bg-black/30">
+                                                    <i class="fa fa-play text-white text-xl"></i>
+                                                </div>
+                                            </div>
+                                            <div class="ml-3">
+                                                <a href="#"
+                                                    class="text-gray-800 hover:text-primary font-medium text-sm">许可证办理流程与注意事项</a>
+                                                <p class="text-gray-500 text-xs mt-1">时长: 12:15</p>
+                                            </div>
+                                        </div>
+                                        <div class="flex">
+                                            <div
+                                                class="w-32 h-20 bg-gray-100 rounded overflow-hidden flex-shrink-0 relative">
+                                                <img src="https://picsum.photos/id/42/300/200" alt="电子烟管理办法视频封面"
+                                                    class="w-full h-full object-cover">
+                                                <div
+                                                    class="absolute inset-0 flex items-center justify-center bg-black/30">
+                                                    <i class="fa fa-play text-white text-xl"></i>
+                                                </div>
+                                            </div>
+                                            <div class="ml-3">
+                                                <a href="#"
+                                                    class="text-gray-800 hover:text-primary font-medium text-sm">电子烟管理办法要点解析</a>
+                                                <p class="text-gray-500 text-xs mt-1">时长: 10:45</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-gray-100">
+                                        <a href="#" class="text-tertiary hover:underline text-sm flex items-center">
+                                            查看更多视频 <i class="fa fa-angle-right ml-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 普法文章 -->
+                            <div
+                                class="bg-white border border-gray-200 rounded-xl shadow-sm overflow-hidden card-hover">
+                                <div class="p-5">
+                                    <h4 class="text-lg font-semibold text-dark mb-4">普法文章精选</h4>
+                                    <div class="space-y-4">
+                                        <div class="flex items-start">
+                                            <div class="w-20 h-20 bg-gray-100 rounded overflow-hidden flex-shrink-0">
+                                                <img src="https://picsum.photos/id/60/200/200" alt="烟草专卖零售点布局规划解读"
+                                                    class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="ml-3">
+                                                <a href="#"
+                                                    class="text-gray-800 hover:text-primary font-medium text-sm line-clamp-2">烟草专卖零售点合理布局规划解读与实务</a>
+                                                <p class="text-gray-500 text-xs mt-1 flex items-center">
+                                                    <i class="fa fa-calendar-o mr-1"></i> 2023-06-15
+                                                    <span class="mx-2">|</span>
+                                                    <i class="fa fa-eye mr-1"></i> 1258
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <div class="w-20 h-20 bg-gray-100 rounded overflow-hidden flex-shrink-0">
+                                                <img src="https://picsum.photos/id/65/200/200" alt="常见违法违规行为及处罚"
+                                                    class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="ml-3">
+                                                <a href="#"
+                                                    class="text-gray-800 hover:text-primary font-medium text-sm line-clamp-2">烟草经营常见违法违规行为及处罚标准</a>
+                                                <p class="text-gray-500 text-xs mt-1 flex items-center">
+                                                    <i class="fa fa-calendar-o mr-1"></i> 2023-05-28
+                                                    <span class="mx-2">|</span>
+                                                    <i class="fa fa-eye mr-1"></i> 986
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <div class="flex items-start">
+                                            <div class="w-20 h-20 bg-gray-100 rounded overflow-hidden flex-shrink-0">
+                                                <img src="https://picsum.photos/id/76/200/200" alt="许可证变更与延续指南"
+                                                    class="w-full h-full object-cover">
+                                            </div>
+                                            <div class="ml-3">
+                                                <a href="#"
+                                                    class="text-gray-800 hover:text-primary font-medium text-sm line-clamp-2">烟草专卖许可证变更与延续操作指南</a>
+                                                <p class="text-gray-500 text-xs mt-1 flex items-center">
+                                                    <i class="fa fa-calendar-o mr-1"></i> 2023-04-12
+                                                    <span class="mx-2">|</span>
+                                                    <i class="fa fa-eye mr-1"></i> 1563
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mt-4 pt-4 border-t border-gray-100">
+                                        <a href="#" class="text-tertiary hover:underline text-sm flex items-center">
+                                            查看更多文章 <i class="fa fa-angle-right ml-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </section>
+    <!-- 交互脚本 -->
+    <script>
+        // 移动端菜单切换
+        document.getElementById('menu-toggle').addEventListener('click', function () {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('hidden');
+        });
+
+        // 平滑滚动
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
